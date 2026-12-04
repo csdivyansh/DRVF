@@ -44,6 +44,14 @@ npm run db:seed                          # loads the full demo workspace into Po
 
 > The API runs on an **in-memory repository** seeded at boot (zero setup, resets on restart). The PostgreSQL schema, migrations and seed loader are production-ready; switching the API to Postgres only requires re-implementing the repository access in `server/src/services` / `server/src/data/store.ts`.
 
+### Deploy to Vercel
+
+The repository is configured for a combined Vercel deployment: the client is built as a static site, and `api/[...path].ts` serves the Express API as a serverless function. Import the repository into Vercel with the project root as the Root Directory; the build and output settings are read from `vercel.json`.
+
+Set `JWT_SECRET` to a unique secret of at least 8 characters and `MOCK_LATENCY_MS` to `0` in the Vercel project environment variables. Set `CORS_ORIGIN` to the frontend origin only if the API will be called from a different origin; same-origin requests need no CORS configuration.
+
+The demo data is stored in process memory, so changes are not durable and may differ between serverless instances or disappear after a cold start. Use a persistent database before relying on this deployment for real data.
+
 ---
 
 ## Features
