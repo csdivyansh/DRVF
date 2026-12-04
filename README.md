@@ -46,7 +46,7 @@ npm run db:seed                          # loads the full demo workspace into Po
 
 ### Deploy to Vercel
 
-The repository is configured for a combined Vercel deployment: the client is built as a static site, and `api/[...path].ts` serves the Express API as a serverless function. Import the repository into Vercel with the project root as the Root Directory; the build and output settings are read from `vercel.json`.
+The repository is configured for a combined Vercel deployment: the client is built into the repository-root `dist` directory, and `api/[...path].ts` serves the Express API as a serverless function. Import the repository into Vercel with the project root as the Root Directory; the build and output settings are read from `vercel.json`.
 
 Set `JWT_SECRET` to a unique secret of at least 8 characters and `MOCK_LATENCY_MS` to `0` in the Vercel project environment variables. Set `CORS_ORIGIN` to the frontend origin only if the API will be called from a different origin; same-origin requests need no CORS configuration.
 
